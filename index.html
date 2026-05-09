@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mum — A Mother's Day Voucher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Allura&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-bg: #f9c5d4;       /* outer ticket pink */
+    --pink-soft: #fce8ee;     /* inner panel cream-pink */
+    --pink-mid: #f5a5bd;      /* mid pink for shadows */
+    --pink-deep: #ec8aa8;     /* deeper pink, daisies / accents */
+    --pink-hot: #e870a0;      /* hottest pink for daisy / strike */
+    --peach: #f9c79a;         /* peach daisy */
+    --yellow: #fde2a0;        /* yellow daisy centre */
+    --cream: #fff9f4;         /* off-white inner */
+    --ink: #1a1a1a;           /* near-black for script */
+    --lane: #f7d3a8;          /* warm peach lane */
+    --lane-dark: #d49870;     /* lane shadow */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #fde4ec 0%, #fcf0f3 50%, #fde4ec 100%);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--ink);
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: -1;
+  }
+
+  /* Floating daisies */
+  .daisy-float {
+    position: fixed;
+    width: 24px;
+    height: 24px;
+    z-index: -1;
+    opacity: 0.5;
+    animation: float-down 14s linear infinite;
+  }
+  .daisy-float:nth-child(1) { left: 8%;  animation-delay: 0s;  }
+  .daisy-float:nth-child(2) { left: 22%; animation-delay: 4s;  }
+  .daisy-float:nth-child(3) { left: 45%; animation-delay: 7s;  }
+  .daisy-float:nth-child(4) { left: 68%; animation-delay: 2s;  }
+  .daisy-float:nth-child(5) { left: 88%; animation-delay: 9s;  }
+  .daisy-float:nth-child(6) { left: 35%; animation-delay: 11s; }
+
+  @keyframes float-down {
+    0%   { transform: translateY(-10vh) rotate(0deg);   opacity: 0; }
+    10%  { opacity: 0.5; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+  }
+
+  .stage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  /* ---------- TICKET (scalloped edges via radial-gradient mask) ---------- */
+  .ticket-wrap {
+    position: relative;
+    width: min(720px, 100%);
+    filter: drop-shadow(0 20px 40px rgba(232, 112, 160, 0.3))
+            drop-shadow(0 8px 16px rgba(0, 0, 0, 0.08));
+  }
+
+  .ticket {
+    position: relative;
+    background: var(--pink-bg);
+    padding: 22px;
+    /* Scalloped left & right edges */
+    -webkit-mask:
+      radial-gradient(circle 12px at 0 24px, transparent 98%, #000 100%) left / 100% 48px repeat-y,
+      radial-gradient(circle 12px at 100% 24px, transparent 98%, #000 100%) right / 100% 48px repeat-y,
+      linear-gradient(#000, #000);
+    -webkit-mask-composite: source-in, source-in;
+            mask:
+      radial-gradient(circle 12px at 0 24px, transparent 98%, #000 100%) left / 100% 48px repeat-y,
+      radial-gradient(circle 12px at 100% 24px, transparent 98%, #000 100%) right / 100% 48px repeat-y,
+      linear-gradient(#000, #000);
+    mask-composite: intersect;
+  }
+
+  /* Inner panel */
+  .inner {
+    background: var(--pink-soft);
+    border-radius: 28px;
+    padding: 2rem 1.5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    text-align: center;
+    position: relative;
+    padding: 0.5rem 1rem 0.5rem;
+    z-index: 2;
+  }
+
+  .script {
+    font-family: 'Allura', cursive;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    color: var(--ink);
+    line-height: 0.9;
+    margin-bottom: 0.25rem;
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+
+  .display {
+    font-family: 'Alfa Slab One', serif;
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    color: var(--pink-mid);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    /* White sticker outline + drop shadow underlayer */
+    -webkit-text-stroke: 2px var(--cream);
+    text-shadow:
+      4px 4px 0 var(--pink-deep),
+      0 0 0 var(--cream);
+    position: relative;
+    display: inline-block;
+  }
+
+  .display .line2 {
+    display: block;
+    margin-top: -0.1em;
+  }
+
+  /* Decorative daisies around header */
+  .daisy {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .daisy-1 { top: -10px;  left: 8%;   width: 50px; transform: rotate(-15deg); }
+  .daisy-2 { top: 30%;    right: 6%;  width: 38px; transform: rotate(20deg); }
+  .daisy-3 { bottom: 10%; left: 4%;   width: 44px; transform: rotate(10deg); }
+  .daisy-4 { bottom: -5px; right: 10%; width: 46px; transform: rotate(-25deg); }
+  .daisy-5 { top: 45%;    left: 3%;   width: 28px; transform: rotate(35deg); }
+  .daisy-6 { bottom: 35%; right: 3%;  width: 26px; transform: rotate(-40deg); }
+
+  /* ---------- BOWLING LANE STAGE ---------- */
+  .lane-wrap {
+    padding: 1.5rem 0.5rem 0.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .lane {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    height: 200px;
+    margin: 0 auto;
+    perspective: 600px;
+    overflow: hidden;
+    border-radius: 16px 16px 8px 8px;
+    box-shadow:
+      inset 0 -4px 12px rgba(0,0,0,0.08),
+      0 4px 12px rgba(232, 112, 160, 0.15);
+  }
+
+  .lane-floor {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom,
+        var(--lane-dark) 0%,
+        var(--lane) 30%,
+        #fde2c4 100%);
+    transform-origin: bottom center;
+    transform: rotateX(55deg) scaleY(1.4);
+    transform-style: preserve-3d;
+    box-shadow: inset 0 0 30px rgba(180, 130, 90, 0.3);
+  }
+
+  .lane-floor::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent 38px,
+      rgba(160, 100, 60, 0.1) 38px,
+      rgba(160, 100, 60, 0.1) 39px
+    );
+  }
+
+  .gutter {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    background: linear-gradient(to right, var(--pink-deep), var(--pink-hot), var(--pink-deep));
+    border-radius: 4px;
+  }
+  .gutter.left  { left: 0; }
+  .gutter.right { right: 0; }
+
+  /* ---------- PINS ---------- */
+  .pins {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 100px;
+  }
+
+  .pin {
+    position: absolute;
+    width: 16px;
+    height: 26px;
+    background:
+      radial-gradient(ellipse at 30% 30%, #fff 0%, #fef4f7 40%, #f5d4dc 100%);
+    border-radius: 45% 45% 35% 35% / 60% 60% 40% 40%;
+    box-shadow:
+      inset -2px -2px 4px rgba(232, 112, 160, 0.2),
+      0 4px 6px rgba(0,0,0,0.2);
+    animation: pin-fall 0.6s ease-in 2.2s forwards;
+  }
+
+  .pin::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    background: var(--pink-hot);
+  }
+  .pin::after {
+    content: '';
+    position: absolute;
+    top: 9.5px;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: var(--pink-hot);
+  }
+
+  .pin:nth-child(1) { top: 0;   left: 62px; animation-delay: 2.15s; }
+  .pin:nth-child(2) { top: 22px; left: 51px; animation-delay: 2.20s; }
+  .pin:nth-child(3) { top: 22px; left: 73px; animation-delay: 2.22s; }
+  .pin:nth-child(4) { top: 44px; left: 40px; animation-delay: 2.25s; }
+  .pin:nth-child(5) { top: 44px; left: 62px; animation-delay: 2.18s; }
+  .pin:nth-child(6) { top: 44px; left: 84px; animation-delay: 2.27s; }
+  .pin:nth-child(7) { top: 66px; left: 29px; animation-delay: 2.30s; }
+  .pin:nth-child(8) { top: 66px; left: 51px; animation-delay: 2.28s; }
+  .pin:nth-child(9) { top: 66px; left: 73px; animation-delay: 2.32s; }
+  .pin:nth-child(10){ top: 66px; left: 95px; animation-delay: 2.35s; }
+
+  @keyframes pin-fall {
+    0%   { transform: translate(0,0) rotate(0); opacity: 1; }
+    40%  { transform: translate(var(--tx, 20px), -30px) rotate(180deg); opacity: 1; }
+    100% { transform: translate(var(--tx, 40px), 80px) rotate(720deg); opacity: 0; }
+  }
+
+  .pin:nth-child(odd)  { --tx: -35px; }
+  .pin:nth-child(even) { --tx:  35px; }
+  .pin:nth-child(1)    { --tx:   0px; }
+
+  /* ---------- BOWLING BALL ---------- */
+  .ball {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 30%,
+        #fce0eb 0%,
+        var(--pink-hot) 50%,
+        var(--pink-deep) 100%);
+    box-shadow:
+      inset -4px -4px 10px rgba(180, 60, 110, 0.4),
+      inset 4px 4px 8px rgba(255,255,255,0.4),
+      0 6px 12px rgba(232, 112, 160, 0.4);
+    transform: translateX(-50%) scale(1.2);
+    transform-origin: center bottom;
+    animation: ball-roll 2.2s cubic-bezier(0.4, 0.05, 0.6, 1) forwards;
+  }
+
+  .ball::before,
+  .ball::after {
+    content: '';
+    position: absolute;
+    background: var(--pink-deep);
+    border-radius: 50%;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .ball::before {
+    width: 4px; height: 4px;
+    top: 11px; left: 13px;
+  }
+  .ball::after {
+    width: 4px; height: 4px;
+    top: 11px; left: 22px;
+    box-shadow:
+      inset 0 1px 2px rgba(0,0,0,0.3),
+      7px 5px 0 -1px var(--pink-deep);
+  }
+
+  @keyframes ball-roll {
+    0%   { bottom: 5px;   transform: translateX(-50%) scale(1.2); }
+    100% { bottom: 130px; transform: translateX(-50%) scale(0.35); }
+  }
+
+  /* ---------- IMPACT FLASH ---------- */
+  .flash {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--yellow) 0%, var(--peach) 30%, transparent 70%);
+    animation: flash 0.5s ease-out 2.1s forwards;
+    pointer-events: none;
+  }
+
+  @keyframes flash {
+    0%   { transform: translateX(-50%) scale(0);   opacity: 1; }
+    50%  { transform: translateX(-50%) scale(1.5); opacity: 0.9; }
+    100% { transform: translateX(-50%) scale(2);   opacity: 0; }
+  }
+
+  /* Daisies bursting from impact */
+  .burst {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    opacity: 0;
+    pointer-events: none;
+    animation: burst-out 1.5s ease-out 2.3s forwards;
+    top: 50%;
+    left: 50%;
+  }
+  .burst:nth-child(1) { --dx: -120px; --dy: -60px; --col: var(--pink-hot); }
+  .burst:nth-child(2) { --dx: 120px;  --dy: -60px; --col: var(--peach); animation-delay: 2.35s; }
+  .burst:nth-child(3) { --dx: -80px;  --dy: -120px; --col: var(--pink-deep); animation-delay: 2.4s; }
+  .burst:nth-child(4) { --dx: 80px;   --dy: -120px; --col: var(--yellow); animation-delay: 2.45s; }
+  .burst:nth-child(5) { --dx: 0;      --dy: -150px; --col: var(--pink-hot); animation-delay: 2.5s; }
+
+  @keyframes burst-out {
+    0%   { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(360deg); opacity: 0; }
+  }
+
+  /* ---------- STRIKE TEXT ---------- */
+  .strike {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-6deg) scale(0);
+    font-family: 'Alfa Slab One', serif;
+    font-size: clamp(2.5rem, 9vw, 4.5rem);
+    color: var(--pink-mid);
+    -webkit-text-stroke: 2px var(--cream);
+    text-shadow:
+      4px 4px 0 var(--pink-deep);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    animation: strike-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 2.3s forwards;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  @keyframes strike-pop {
+    0%   { transform: translate(-50%, -50%) rotate(-6deg) scale(0);    opacity: 0; }
+    60%  { transform: translate(-50%, -50%) rotate(-6deg) scale(1.15); opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotate(-6deg) scale(1);    opacity: 1; }
+  }
+
+  /* ---------- VOUCHER BODY ---------- */
+  .body {
+    padding: 1rem 1.5rem 0.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .reveal {
+    opacity: 0;
+    animation: fade-up 0.8s ease-out 3.2s forwards;
+  }
+  .reveal-2 { animation-delay: 3.5s; }
+  .reveal-3 { animation-delay: 3.8s; }
+  .reveal-4 { animation-delay: 4.1s; }
+  .reveal-5 { animation-delay: 4.4s; }
+
+  @keyframes fade-up {
+    0%   { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .label-script {
+    font-family: 'Allura', cursive;
+    font-size: 2rem;
+    color: var(--ink);
+    line-height: 1;
+    margin: 1rem 0 0.5rem;
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+
+  .prize {
+    font-family: 'Alfa Slab One', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    color: var(--pink-mid);
+    line-height: 0.95;
+    margin: 0.5rem 0;
+    text-transform: uppercase;
+    -webkit-text-stroke: 2px var(--cream);
+    text-shadow: 4px 4px 0 var(--pink-deep);
+    letter-spacing: 0.02em;
+  }
+  .prize .amp {
+    font-family: 'Allura', cursive;
+    font-size: 0.7em;
+    color: var(--ink);
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    margin: 0 0.1em;
+    display: inline-block;
+    transform: translateY(-0.1em);
+  }
+
+  .description {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 460px;
+    margin: 1.25rem auto 1.5rem;
+  }
+
+  .signature {
+    font-family: 'Allura', cursive;
+    font-size: 2.2rem;
+    color: var(--ink);
+    line-height: 1;
+    margin-top: 1rem;
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+
+  .footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--pink-mid);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    color: var(--pink-deep);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Replay button */
+  .replay {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--cream);
+    color: var(--pink-deep);
+    border: 2px solid var(--pink-mid);
+    padding: 0.75rem 1.5rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(232, 112, 160, 0.25);
+    transition: all 0.2s;
+    z-index: 10;
+    text-transform: uppercase;
+  }
+  .replay:hover {
+    background: var(--pink-mid);
+    color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(232, 112, 160, 0.4);
+  }
+
+  @media (max-width: 500px) {
+    .ticket { padding: 16px; }
+    .inner  { padding: 1.5rem 0.75rem 2rem; border-radius: 20px; }
+    .body   { padding: 0.5rem 0.5rem; }
+    .daisy-1, .daisy-2, .daisy-3, .daisy-4 { width: 32px; }
+    .daisy-5, .daisy-6 { width: 22px; }
+  }
+</style>
+</head>
+<body>
+  <!-- Floating daisies in background -->
+  <svg class="daisy-float" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="5" fill="#fde2a0"/><ellipse cx="20" cy="8"  rx="5" ry="8" fill="#ec8aa8"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#ec8aa8"/><ellipse cx="8"  cy="20" rx="8" ry="5" fill="#ec8aa8"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#ec8aa8"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#ec8aa8" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#ec8aa8" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#ec8aa8" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#ec8aa8" transform="rotate(-45 29 29)"/></g></svg>
+  <svg class="daisy-float" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="5" fill="#fff"/><ellipse cx="20" cy="8"  rx="5" ry="8" fill="#f9c79a"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#f9c79a"/><ellipse cx="8"  cy="20" rx="8" ry="5" fill="#f9c79a"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#f9c79a"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#f9c79a" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#f9c79a" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#f9c79a" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#f9c79a" transform="rotate(-45 29 29)"/></g></svg>
+  <svg class="daisy-float" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="5" fill="#fde2a0"/><ellipse cx="20" cy="8"  rx="5" ry="8" fill="#f5a5bd"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#f5a5bd"/><ellipse cx="8"  cy="20" rx="8" ry="5" fill="#f5a5bd"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#f5a5bd"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#f5a5bd" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#f5a5bd" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#f5a5bd" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#f5a5bd" transform="rotate(-45 29 29)"/></g></svg>
+  <svg class="daisy-float" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="5" fill="#fff"/><ellipse cx="20" cy="8"  rx="5" ry="8" fill="#e870a0"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#e870a0"/><ellipse cx="8"  cy="20" rx="8" ry="5" fill="#e870a0"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#e870a0"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#e870a0" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#e870a0" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#e870a0" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#e870a0" transform="rotate(-45 29 29)"/></g></svg>
+  <svg class="daisy-float" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="5" fill="#fde2a0"/><ellipse cx="20" cy="8"  rx="5" ry="8" fill="#ec8aa8"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#ec8aa8"/><ellipse cx="8"  cy="20" rx="8" ry="5" fill="#ec8aa8"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#ec8aa8"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#ec8aa8" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#ec8aa8" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#ec8aa8" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#ec8aa8" transform="rotate(-45 29 29)"/></g></svg>
+  <svg class="daisy-float" viewBox="0 0 40 40"><g><circle cx="20" cy="20" r="5" fill="#fff"/><ellipse cx="20" cy="8"  rx="5" ry="8" fill="#f9c79a"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#f9c79a"/><ellipse cx="8"  cy="20" rx="8" ry="5" fill="#f9c79a"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#f9c79a"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#f9c79a" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#f9c79a" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#f9c79a" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#f9c79a" transform="rotate(-45 29 29)"/></g></svg>
+
+  <div class="stage">
+    <div class="ticket-wrap" id="voucher">
+      <div class="ticket">
+        <div class="inner">
+
+          <!-- Decorative daisies -->
+          <svg class="daisy daisy-1" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fde2a0"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#f9c79a"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#f9c79a"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#f9c79a"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#f9c79a"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#f9c79a" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#f9c79a" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#f9c79a" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#f9c79a" transform="rotate(-45 29 29)"/></svg>
+          <svg class="daisy daisy-2" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fff"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#f5a5bd"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#f5a5bd"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#f5a5bd"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#f5a5bd"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#f5a5bd" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#f5a5bd" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#f5a5bd" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#f5a5bd" transform="rotate(-45 29 29)"/></svg>
+          <svg class="daisy daisy-3" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fff"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#fce0eb"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#fce0eb"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#fce0eb"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#fce0eb"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#fce0eb" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#fce0eb" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#fce0eb" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#fce0eb" transform="rotate(-45 29 29)"/></svg>
+          <svg class="daisy daisy-4" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fde2a0"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#e870a0"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#e870a0"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#e870a0"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#e870a0"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#e870a0" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#e870a0" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#e870a0" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#e870a0" transform="rotate(-45 29 29)"/></svg>
+          <svg class="daisy daisy-5" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fff"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#e870a0"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#e870a0"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#e870a0"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#e870a0"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#e870a0" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#e870a0" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#e870a0" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#e870a0" transform="rotate(-45 29 29)"/></svg>
+          <svg class="daisy daisy-6" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fde2a0"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#f9c79a"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#f9c79a"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#f9c79a"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#f9c79a"/><ellipse cx="11" cy="11" rx="5" ry="7" fill="#f9c79a" transform="rotate(-45 11 11)"/><ellipse cx="29" cy="11" rx="5" ry="7" fill="#f9c79a" transform="rotate(45 29 11)"/><ellipse cx="11" cy="29" rx="5" ry="7" fill="#f9c79a" transform="rotate(45 11 29)"/><ellipse cx="29" cy="29" rx="5" ry="7" fill="#f9c79a" transform="rotate(-45 29 29)"/></svg>
+
+          <div class="header">
+            <div class="script">Mother's Day</div>
+            <h1 class="display">
+              For You<span class="line2">Mum</span>
+            </h1>
+          </div>
+
+          <div class="lane-wrap">
+            <div class="lane">
+              <div class="lane-floor"></div>
+              <div class="gutter left"></div>
+              <div class="gutter right"></div>
+
+              <div class="pins">
+                <div class="pin"></div>
+                <div class="pin"></div>
+                <div class="pin"></div>
+                <div class="pin"></div>
+                <div class="pin"></div>
+                <div class="pin"></div>
+                <div class="pin"></div>
+                <div class="pin"></div>
+                <div class="pin"></div>
+                <div class="pin"></div>
+              </div>
+
+              <div class="ball"></div>
+              <div class="flash"></div>
+
+              <svg class="burst" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fde2a0"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#e870a0"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#e870a0"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#e870a0"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#e870a0"/></svg>
+              <svg class="burst" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fff"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#f9c79a"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#f9c79a"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#f9c79a"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#f9c79a"/></svg>
+              <svg class="burst" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fde2a0"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#f5a5bd"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#f5a5bd"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#f5a5bd"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#f5a5bd"/></svg>
+              <svg class="burst" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fff"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#fde2a0"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#fde2a0"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#fde2a0"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#fde2a0"/></svg>
+              <svg class="burst" viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#fde2a0"/><ellipse cx="20" cy="8" rx="5" ry="8" fill="#ec8aa8"/><ellipse cx="20" cy="32" rx="5" ry="8" fill="#ec8aa8"/><ellipse cx="8" cy="20" rx="8" ry="5" fill="#ec8aa8"/><ellipse cx="32" cy="20" rx="8" ry="5" fill="#ec8aa8"/></svg>
+
+              <div class="strike">Strike!</div>
+            </div>
+          </div>
+
+          <div class="body">
+            <div class="reveal">
+              <div class="label-script">your gift</div>
+            </div>
+
+            <div class="reveal reveal-2">
+              <div class="prize">
+                Dinner <span class="amp">&amp;</span> Bowling
+              </div>
+            </div>
+
+            <p class="description reveal reveal-3">
+              One lovely evening out — a proper dinner first,
+              then we hit the lanes. Fair warning, Mum: I'm not
+              going easy on you. (Okay, maybe a little.)
+            </p>
+
+            <div class="reveal reveal-4">
+              <div class="signature">Thanks for everything, Mum xx</div>
+            </div>
+
+            <div class="footer reveal reveal-5">
+              ✿ redeemable any time · no expiry · hugs included ✿
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="replay" onclick="replay()">↻ Watch Again</button>
+
+  <script>
+    function replay() {
+      const v = document.getElementById('voucher');
+      const clone = v.cloneNode(true);
+      v.parentNode.replaceChild(clone, v);
+      clone.id = 'voucher';
+    }
+  </script>
+</body>
+</html>
